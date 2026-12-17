@@ -46,9 +46,9 @@ export function BlogPostCard({ post, revealDelay = 0, priority }: Props) {
       <Link
         href={`/blog/${post.slug}`}
         id={`writing-card-link-${post.num}`}
-        className="group block h-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+        className="group block h-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper"
       >
-        <div className="arc-inner">
+        <div className="arc-inner text-ink">
           <div className="relative aspect-[1672/941] shrink-0 overflow-hidden rounded-[16px] bg-[#e4e2db]">
             <PostCover
               post={post}

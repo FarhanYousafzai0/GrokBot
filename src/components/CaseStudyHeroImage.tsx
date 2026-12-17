@@ -21,7 +21,7 @@ export function CaseStudyHeroImage({ project }: { project: Project }) {
   return (
     <figure className="relative w-full md:justify-self-end">
       <div className="relative w-full overflow-hidden rounded-[22px] shadow-soft ring-1 ring-ink/10 sm:rounded-[26px] md:rounded-[30px]">
-        <span className="absolute left-4 top-4 z-10 rounded-full bg-paper/92 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-ink/70 shadow-sm backdrop-blur-[2px] sm:left-5 sm:top-5">
+        <span className="absolute left-4 top-4 z-10 rounded-full bg-paper/95 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-ink/70 shadow-sm backdrop-blur-[2px] sm:left-5 sm:top-5">
           {project.type}
         </span>
         <ProjectImage

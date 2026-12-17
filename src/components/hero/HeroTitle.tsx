@@ -79,8 +79,12 @@ export function HeroTitle() {
       </span>
       <span className="pen-line pen-line-hero mt-2 block text-[#8a6a12]">
         {words.map((word, index) => (
-          <span key={`${word}-${index}`} className="mr-[0.26em] inline-block overflow-hidden align-bottom last:mr-0">
-            <span className="hero-word inline-block will-change-transform">{word}</span>
+          // Padding gives the slanted pen glyphs room inside the reveal mask; the margins cancel it out (right: 0.26em word gap - 0.2em).
+          <span
+            key={`${word}-${index}`}
+            className="-mb-[0.25em] -ml-[0.2em] -mt-[0.1em] mr-[0.06em] inline-block overflow-hidden px-[0.2em] pb-[0.25em] pt-[0.1em] align-bottom"
+          >
+            <span className={`hero-word inline-block will-change-transform${index === words.length - 1 ? " text-[#E10600]" : ""}`}>{word}</span>
           </span>
         ))}
         <span

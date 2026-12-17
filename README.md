@@ -30,4 +30,4 @@ npm start
 
 ## Portrait
 
-The black and white cutout lives at `public/images/farhan-cutout-bw.png` (741x933, transparent PNG). The hero and landing about section use `next/image` with `public/images/farhan-seated.png` where shown. A colour copy of the same photo is at `public/images/farhan-cutout-color.png` and is not used by any page. Replace the black and white file to update the portrait. Do not substitute a different person.
+The black and white cutout lives at `public/images/farhan-cutout-bw.png` (741x933, transparent PNG). The hero uses `public/images/farhan-hands-clasped.webp` and the landing about section uses `public/images/farhan-armchair.webp`, both through `next/image`. A colour copy of the same photo is at `public/images/farhan-cutout-color.png` and is not used by any page. Replace the black and white file to update the portrait. Do not substitute a different person.

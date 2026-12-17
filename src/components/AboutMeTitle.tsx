@@ -1,6 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
+import { RedEnding } from "./RedEnding";
 
 type Props = {
   className?: string;
@@ -10,7 +11,7 @@ type Props = {
 export function AboutMeTitle({ className, style }: Props) {
   return (
     <h2 className={className} style={style}>
-      About <span className="text-[#E10600]">ME</span>
+      <RedEnding text="About ME." />
     </h2>
   );
 }

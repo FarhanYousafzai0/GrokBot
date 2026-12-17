@@ -93,10 +93,10 @@ export function Hero() {
         <div className="relative w-full flex flex-col items-center">
           <Image
             id="hero-portrait"
-            src="/images/farhan-seated.png"
+            src="/images/farhan-hands-clasped.webp"
             alt={contact.name}
-            width={691}
-            height={954}
+            width={1065}
+            height={1476}
             priority
             quality={90}
             sizes="(min-width: 1024px) 740px, 92vw"

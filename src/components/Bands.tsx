@@ -7,6 +7,7 @@ import { ContactForm } from "./ContactForm";
 import { FaqList } from "./FaqList";
 import { Magnetic } from "./Magnetic";
 import { AboutMeTitle } from "./AboutMeTitle";
+import { RedEnding } from "./RedEnding";
 
 const steps = [
   {
@@ -38,7 +39,9 @@ export function Process() {
   return (
     <section className="py-24 px-5 sm:px-6 container mx-auto max-w-6xl border-t border-ink/10">
       <div className="mb-16 reveal text-center">
-        <h2 className="font-display text-[clamp(2.25rem,4.4vw,3rem)] font-medium tracking-tight">My process</h2>
+        <h2 className="font-display text-[clamp(2.25rem,4.4vw,3rem)] font-medium tracking-tight">
+          <RedEnding text="My process." />
+        </h2>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {steps.map((step) => {
@@ -82,10 +85,10 @@ export function AboutTeaser() {
           <div className="relative mx-auto w-full max-w-[400px] overflow-hidden rounded-[24px] border border-ink/10 bg-ink/[0.04] shadow-soft transition-transform duration-500 hover:-translate-y-1.5 lift reveal">
             <div className="pointer-events-none absolute inset-0 z-0 bg-svg-grid" />
             <Image
-              src="/images/farhan-seated.png"
+              src="/images/farhan-armchair.webp"
               alt={contact.name}
-              width={691}
-              height={954}
+              width={1087}
+              height={1447}
               sizes="(min-width: 768px) 400px, 92vw"
               className="relative z-[1] block h-auto w-full select-none object-contain object-bottom"
             />
@@ -129,7 +132,7 @@ export function ContactSection() {
               >
                 Ready?
                 <br />
-                Let&apos;s talk
+                <RedEnding text="Let's talk." />
               </h2>
 
               <ContactForm />
@@ -156,7 +159,7 @@ export function ContactSection() {
         <div className="container mx-auto max-w-4xl">
           <div className="reveal text-center">
             <h3 className="mb-3 font-display text-[clamp(2rem,4.4vw,3rem)] font-medium tracking-tight">
-              Questions clients ask first.
+              <RedEnding text="Questions clients ask first." />
             </h3>
             <p className="mx-auto mb-8 max-w-2xl text-ink/60">
               Straight answers before we get on a call — so you know how I work, what I build, and what happens after launch.

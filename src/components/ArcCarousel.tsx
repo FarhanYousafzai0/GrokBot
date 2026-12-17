@@ -6,6 +6,7 @@ import { memo, useEffect, useRef, useState, type MutableRefObject } from "react"
 import type { Project } from "@/data/projects";
 import { Magnetic } from "./Magnetic";
 import { ProjectImage } from "./ProjectImage";
+import { RedEnding } from "./RedEnding";
 
 type ArcApi = {
   go: (direction: number) => void;
@@ -416,7 +417,7 @@ export function ArcCarousel({
       <div className="pointer-events-none absolute inset-0 grid-paper opacity-[0.35]" />
       <div className="relative container mx-auto max-w-3xl px-5 text-center reveal sm:px-6">
         <h2 className="font-display text-[clamp(2.25rem,5.2vw,4.5rem)] font-medium leading-[0.98] tracking-[-0.035em]">
-          {title}
+          <RedEnding text={title} />
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-[clamp(1rem,1.3vw,1.125rem)] text-paper/65">{subtitle}</p>
         {cta ? (

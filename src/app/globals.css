@@ -260,7 +260,7 @@
 
 .blog-arc-card.hov .arc-inner {
   transform: translateY(-16px) translateZ(70px) rotateY(var(--tilt-y, 0deg));
-  outline-color: rgba(17, 17, 17, 0.14);
+  outline-color: rgba(245, 244, 240, 0.55);
 }
 
 .arc-cursor {
@@ -571,4 +571,287 @@
   align-items: flex-end;
   justify-content: center;
   margin-inline: -0.08em;
+}
+
+/*
+ * Experience: company cards.
+ * Base styles are a plain stacked list, used for reduced motion and for windows too short to hold a card.
+ * Scroll mode below pins the stage and lays the cards out from --d, --open, and --visible (set in Experience.tsx).
+ */
+.company-stage {
+  position: relative;
+  padding-block: 6rem;
+}
+
+.company-track {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  width: min(100% - 2.5rem, 56rem);
+  margin: 3.5rem auto 0;
+}
+
+.company-card {
+  position: relative;
+  display: grid;
+}
+
+.company-sheet {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  border-radius: 30px;
+  background: #ffffff;
+  box-shadow: 0 30px 60px -32px rgba(17, 17, 17, 0.4);
+}
+
+.company-tile {
+  position: relative;
+  z-index: 1;
+  padding: 0.75rem;
+}
+
+.company-logo {
+  display: flex;
+  height: 100%;
+  min-height: 11rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+}
+
+.company-detail {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0;
+  padding: 0.5rem 1.35rem 1.35rem;
+}
+
+.company-detail > a {
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 900px) {
+  .company-card {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .company-detail {
+    padding: 2.25rem 2.25rem 2rem 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 420px) {
+  .company-section {
+    height: calc(100svh + (var(--count) - 1) * 85svh);
+  }
+
+  .company-stage {
+    position: sticky;
+    top: 0;
+    display: flex;
+    height: 100svh;
+    flex-direction: column;
+    /* clip, not hidden: focusing a link in an off-screen card must not scroll the stage sideways. */
+    overflow: clip;
+    padding-block: 6.5rem 2rem;
+  }
+
+  .company-track {
+    display: block;
+    width: 100%;
+    min-height: 0;
+    flex: 1;
+    margin: 0;
+  }
+
+  /* Phones: the logo sits on top and the details open downwards. */
+  .company-card {
+    --card-w: min(100vw - 4.5rem, 23rem);
+    --step: calc(var(--card-w) * 0.86 + 0.75rem);
+    --closed: calc(1 - var(--open));
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--card-w);
+    height: min(100% - 2rem, 29rem);
+    grid-template-rows: 42% 58%;
+    opacity: var(--visible);
+    transform: translate(-50%, -50%) translateX(calc(var(--d) * var(--step))) scale(calc(0.72 + 0.28 * var(--open)));
+    will-change: transform, filter;
+  }
+
+  .company-sheet {
+    inset: calc(var(--closed) * 29%) 0;
+  }
+
+  .company-tile {
+    transform: translateY(calc(var(--closed) * 69%));
+  }
+
+  .company-logo {
+    min-height: 0;
+  }
+
+  .company-detail {
+    opacity: calc((var(--open) - 0.8) / 0.2);
+    transform: translateY(calc(var(--closed) * 2rem));
+  }
+
+  .company-detail > a {
+    margin-top: auto;
+  }
+
+  .company-card:not(.is-open) {
+    cursor: pointer;
+  }
+
+  .company-card:not(.is-open) .company-detail {
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 900px) and (min-height: 420px) {
+  /* Wider screens: the logo slides left and the details open beside it. */
+  .company-card {
+    --card-w: clamp(48rem, 70vw, 60rem);
+    --step: calc(var(--card-w) * 0.68 + 2rem);
+    height: min(100% - 3rem, 27rem);
+    grid-template-rows: 100%;
+  }
+
+  .company-sheet {
+    inset: 0 calc(var(--closed) * 25%);
+  }
+
+  .company-tile {
+    transform: translateX(calc(var(--closed) * 50%));
+  }
+
+  .company-detail {
+    opacity: calc((var(--open) - 0.6) / 0.4);
+    transform: translateX(calc(var(--closed) * 3rem));
+  }
+}
+
+/*
+ * Scroll mode on short windows, such as a laptop at 100% zoom: tighten so each card still fits.
+ * The text selectors include .company-card so they win over the Tailwind breakpoint classes.
+ */
+@media (prefers-reduced-motion: no-preference) and (min-height: 420px) and (max-height: 740px) {
+  .company-stage {
+    padding-block: 5.5rem 1rem;
+  }
+
+  .company-card {
+    height: min(100% - 1.5rem, 27rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 899px) and (min-height: 420px) and (max-height: 740px) {
+  .company-intro {
+    display: none;
+  }
+
+  .company-card {
+    grid-template-rows: 36% 64%;
+  }
+
+  .company-sheet {
+    inset: calc(var(--closed) * 32%) 0;
+  }
+
+  .company-tile {
+    transform: translateY(calc(var(--closed) * 89%));
+  }
+
+  .company-card .company-name {
+    font-size: 1.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 900px) and (min-height: 420px) and (max-height: 740px) {
+  .company-detail {
+    padding-block: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 900px) and (min-height: 420px) and (max-height: 620px) {
+  .company-stage {
+    padding-block: 5.25rem 0.75rem;
+  }
+
+  .company-intro {
+    display: none;
+  }
+
+  .company-title {
+    font-size: 2.25rem;
+  }
+
+  .company-card .company-name {
+    margin-top: 0.4rem;
+    font-size: 1.75rem;
+  }
+
+  .company-card .company-about {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .company-card .company-work {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 900px) and (min-height: 420px) and (max-height: 500px) {
+  .company-card .company-work {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 899px) and (min-height: 420px) and (max-height: 539px) {
+  .company-stage {
+    padding-block: 5.1rem 0.25rem;
+  }
+
+  .company-title {
+    font-size: 1.6rem;
+  }
+
+  .company-card {
+    height: min(100% - 1rem, 27rem);
+    grid-template-rows: 28% 72%;
+  }
+
+  .company-sheet {
+    inset: calc(var(--closed) * 36%) 0;
+  }
+
+  .company-tile {
+    padding: 0.6rem;
+    transform: translateY(calc(var(--closed) * 128.6%));
+  }
+
+  .company-detail {
+    padding: 0.25rem 1.25rem 1rem;
+  }
+
+  .company-card .company-name {
+    margin-top: 0.25rem;
+  }
+
+  .company-card .company-about {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .company-detail > a {
+    padding-block: 0.5rem;
+  }
 }

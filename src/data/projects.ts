@@ -45,7 +45,7 @@ export type Project = {
   systemDesign?: string[];
   website?: string[];
   testCases?: CaseTestCase[];
-  /** Shown aggregate rating (defaults to 4.2 in UI if omitted). */
+  /** Real review score and count. Leave both out to hide the rating. */
   rating?: number;
   reviewCount?: number;
 };
@@ -537,6 +537,111 @@ export const projects: Project[] = [
         icon: "shield",
         title: "You approve the change",
         body: "Edits and terminal use are visible steps, so the agent assists without silently rewriting the tree.",
+      },
+    ],
+  },
+  {
+    slug: "taskflow",
+    num: "07",
+    name: "TaskFlow",
+    title: "Team workspace and project management",
+    type: "Web",
+    categories: ["web"],
+    tags: ["Next.js", "TypeScript", "MongoDB", "MCP"],
+    dark: false,
+    mock: "browser",
+    inGrid: true,
+    tile: "muted",
+    summary:
+      "An internal workspace where a team plans, tracks, and discusses its work: boards, chat, whiteboards, and finance in one web app.",
+    image: "/projects/taskflow.webp",
+    headline:
+      "A self-hosted workspace that brings a team's tasks, chat, whiteboards, goals, and finance into one web app.",
+    role: "Full-stack developer",
+    timeline: "Release candidate",
+    heroCaption: "Boards, channels, and sharing in one workspace",
+    problem: [
+      "Teams often plan in one tool, chat in another, and sketch in a third. Decisions get separated from the tasks they belong to, and nobody can see the whole picture without asking around.",
+      "TaskFlow started as a Linear-style task tracker for one organization and grew into a small workspace suite, so the same team can plan, track, and discuss its work in one place, on its own hosting.",
+    ],
+    approach: [
+      {
+        title: "Start with the boards",
+        body: "Boards are the core: Kanban and List views with custom statuses. Tasks carry a description, attachments, tags, and up to 10 assignees, and recurring tasks bring back their subtasks fresh each time.",
+      },
+      {
+        title: "Bring the conversation and ideas in",
+        body: "Channels adds team chat inside the workspace. Sketches adds personal whiteboards built on Excalidraw, where a frame can be downloaded or turned into a task and assigned to people.",
+      },
+      {
+        title: "Show progress without status meetings",
+        body: "Admins set weekly goals and link tasks to them, and progress is calculated automatically. Calendar, Insights, and Team pulse show how each person and each team is doing.",
+      },
+      {
+        title: "Open it up to AI tools",
+        body: "TaskFlow runs its own MCP server, so Claude, ChatGPT, and Codex can connect to the workspace and work with it directly.",
+      },
+    ],
+    architecture: [
+      { title: "Next.js + React", meta: "Web app in TypeScript" },
+      { title: "MongoDB", meta: "Workspace data" },
+      { title: "Better Auth", meta: "Accounts and access" },
+      { title: "MCP server", meta: "Claude, ChatGPT, Codex", ink: true },
+      { title: "Excalidraw", meta: "Sketches canvas" },
+    ],
+    architectureNote:
+      "One full-stack web app serves every module, and the MCP server gives AI tools a supported way into the same workspace.",
+    systemDesign: [
+      "TaskFlow is one full-stack Next.js and TypeScript application with MongoDB behind it. Boards, Channels, Sketches, and Finance are modules of the same app, so they share one set of people, teams, and permissions.",
+      "Access follows two roles: Admins and Team Members. Admins manage boards and goals, and new people join through an invitation link that can be copied and sent anywhere.",
+      "An MCP server sits alongside the app. It lets AI tools such as Claude, ChatGPT, and Codex work with the workspace instead of relying on copied and pasted text.",
+    ],
+    website: [
+      "The app is designed for desktop browsers, with four products in one place: Boards for tasks, Channels for chat, Sketches for whiteboards, and Finance for payables, receivables, cash, and reports.",
+      "A calendar shows every task and recurring task by day, week, or month. Weekly Goals has a timeline and a People view, so it is clear who is working on what.",
+      "Smaller touches make it feel like the team's own space: personal status with an emoji, notifications, and shared team music that DJs control and everyone else can mute.",
+    ],
+    outcomes: [
+      {
+        icon: "check",
+        title: "One place for the work",
+        body: "Tasks, chat, whiteboards, goals, and finance live in the same workspace.",
+      },
+      {
+        icon: "layers",
+        title: "Progress that updates itself",
+        body: "Goal progress comes from the linked tasks, so nobody has to fill in a report.",
+      },
+      {
+        icon: "shield",
+        title: "Owned by the team",
+        body: "The app is self-hosted, with clear Admin and Team Member roles.",
+      },
+    ],
+    testCases: [
+      {
+        title: "A recurring task starts fresh",
+        preconditions: "A recurring task with subtasks exists on a board.",
+        steps: ["Complete the subtasks for the current round.", "Let the task come around again."],
+        expected: "The task returns with its subtasks reset and ready to be done again.",
+      },
+      {
+        title: "A sketch becomes a task",
+        preconditions: "A sketch with at least one frame.",
+        steps: ["Open the sketch and select a frame.", "Turn the frame into a task.", "Assign it to teammates."],
+        expected: "The task is created from the frame and assigned to the chosen people.",
+      },
+      {
+        title: "Goal progress follows the tasks",
+        preconditions: "An Admin has set a weekly goal and linked tasks to it.",
+        steps: ["Complete one of the linked tasks.", "Open Weekly Goals."],
+        expected: "The goal's progress has been recalculated without anyone editing it.",
+      },
+      {
+        title: "Only DJs control the music",
+        preconditions: "Team music is playing; signed in as someone who is not a DJ.",
+        steps: ["Open the team music player.", "Look for the playback controls."],
+        expected: "The only control available is mute. Changing what plays is limited to DJs.",
       },
     ],
   },

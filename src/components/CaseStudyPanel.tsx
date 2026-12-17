@@ -81,11 +81,13 @@ export function CaseStudyPanel({ project }: { project: Project }) {
                   {project.title}
                 </p>
               </div>
-              <CaseStudyRating
-                slug={project.slug}
-                baseRating={project.rating ?? 4.2}
-                reviewCount={project.reviewCount ?? 32}
-              />
+              {project.rating && project.reviewCount ? (
+                <CaseStudyRating
+                  slug={project.slug}
+                  baseRating={project.rating}
+                  reviewCount={project.reviewCount}
+                />
+              ) : null}
             </div>
           </div>
 
